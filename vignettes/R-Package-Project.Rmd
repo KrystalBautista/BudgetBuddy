@@ -1,0 +1,30 @@
+---
+title: "Using the R.Package.Project package"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Using the R.Package.Project package}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(R.Package.Project)
+```
+
+
+
+
+
+
+
+
+
+
+
