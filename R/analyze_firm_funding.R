@@ -41,11 +41,6 @@
 #' analyze_firm_funding(funding, departments)
 #'
 #' @export
-#' 
-
-
-
-
 analyze_firm_funding <- function(
     funding_sources,
     department_allocations
