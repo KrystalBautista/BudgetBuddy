@@ -8,15 +8,13 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports: 
-    httr,
-    jpeg,
-    jsonlite,
-    png
+    
+    
+    
 Config/roxygen2/version: 8.1.0
 Depends: 
     R (>= 3.5)
 LazyData: true
 Suggests: 
-    knitr,
-    rmarkdown
+    
 VignetteBuilder: knitr
