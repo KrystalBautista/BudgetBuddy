@@ -36,3 +36,45 @@ devtools::install_github("KrystalBautista/BudgetBuddy")
 Example of a function
 
 
+```{r}
+
+
+funding <- c(
+  Government = 100000,
+  Investors = 70000,
+  Revenue = 30000
+)
+
+departments <- c(
+  Marketing = 50000,
+  Operations = 80000,
+  Research = 40000,
+  Administration = 30000
+)
+
+result <- analyze_firm_funding(
+  funding_sources = funding,
+  department_allocations = departments
+)
+
+
+
+```
+
+
+
+
+```{r}
+
+
+result$funding_distribution
+
+result$largest_funding_source
+
+result$funding_dependency
+
+result$department_distribution
+
+
+```
+
