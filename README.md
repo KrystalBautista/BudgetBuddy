@@ -8,11 +8,11 @@
 <!-- badges: end -->
 
 The `BudgetBuddy` package provides users with various key functions that
-allow them to analyze thier overall finacial situation.
+allow them to analyze their overall financial situation.
 
 ## Installation
 
-You can install the debvelopment version of BudgetBuddy from
+You can install the development version of BudgetBuddy from
 [GitHub](https://github.com/) with:
 
 ``` r
