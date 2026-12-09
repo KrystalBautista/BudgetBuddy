@@ -2,7 +2,7 @@
 % Please edit documentation in R/analyze_firm_funding.R
 \name{analyze_firm_funding}
 \alias{analyze_firm_funding}
-\title{Use the R-Package_Project API}
+\title{Analyze Firm Funding}
 \usage{
 analyze_firm_funding(funding_sources, department_allocations)
 }
@@ -42,6 +42,6 @@ departments <- c(
   Administration = 30000
 )
 
-analyze_firm_funding(funding, departments)
+analyze_firm_funding_department_allocation(funding, departments)
 
 }
