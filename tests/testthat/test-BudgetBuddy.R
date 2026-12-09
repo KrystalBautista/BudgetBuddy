@@ -33,7 +33,7 @@ test_that("compare_budget rejects invalid inputs", {
   )
   
   expect_error(
-    compare_budget(budget, c(Housing = 100))
+    compare_budget(budget, c(Food = 100))
   )
 })
 
