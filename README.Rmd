@@ -29,9 +29,6 @@ devtools::install_github("KrystalBautista/BudgetBuddy")
 
 ```
 
-
-
-
 ## Usage
 Example of a function
 
@@ -64,8 +61,6 @@ result <- analyze_firm_funding(
 ```
 
 
-
-
 ```{r}
 
 
@@ -78,5 +73,35 @@ result$funding_dependency
 result$department_distribution
 
 
+```
+
+```{r}
+ # Example using user input
+library(BudgetBuddy)
+
+monthly_expenses <- c(
+   Housing = 900,
+   Utilities = 100,
+   Food = 300,
+   Transportation = 150,
+   Bills = 100
+ )
+
+ allocate_budget(
+   income = 3000,
+   expenses = monthly_expenses
+ )
+```
+
+```{r}
+# Example using the student_spending dataset
+library(BudgetBuddy)
+
+data("student_spending")
+
+allocate_budget(
+   data = student_spending,
+   student = 2
+)
 ```
 
