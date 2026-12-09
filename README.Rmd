@@ -38,6 +38,8 @@ Example of a function
 
 ```{r}
 
+library(BudgetBuddy)
+
 
 funding <- c(
   Government = 100000,
