@@ -1,20 +1,28 @@
-Package: R.Package.Project
-Title: What the Package Does (One Line, Title Case)
+Package: BudgetBuddy
+Title: Individual and Organizational Budgeting Tools
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+    c(
+      person("Krystal", "Bautista",
+             email = "hbautista@smith.edu",
+             role = c("aut", "cre")),
+      person("Florence", "Auma",
+             role = "aut")
+    )
+Description: Provides tools for individual and organizational budgeting.
+  Users can allocate personal income across expenses and savings, compare 
+  planned budgets with actual spending, and analyze organizational funding 
+  and departmental allocations.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-Imports: 
-    
-    
-    
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
 Depends: 
     R (>= 3.5)
 LazyData: true
 Suggests: 
-    
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
 VignetteBuilder: knitr
+Config/testthat/edition: 3
