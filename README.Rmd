@@ -11,25 +11,28 @@ knitr::opts_chunk$set(
 )
 ```
 
-# R.Package.Project
+# BudgetBuddy
 
 <!-- badges: start -->
 <!-- badges: end -->
 
-The goal of R.Package.Project is to ...
+The `BudgetBuddy` package provides users with various key functions that allow them to analyze thier overall finacial situation.
 
-What is special about using `README.Rmd` instead of just `README.md`? You can include R chunks like so:
 
-```{r cars}
-summary(cars)
+## Installation
+You can install the debvelopment version of BudgetBuddy from [GitHub](https://github.com/) with:
+
+
+```r
+#install.packages("devtools")
+devtools::install_github("KrystalBautista/BudgetBuddy")
+
 ```
 
-You'll still need to render `README.Rmd` regularly, to keep `README.md` up-to-date.
 
-You can also embed plots, for example:
 
-```{r pressure, echo = FALSE}
-plot(pressure)
-```
 
-In that case, don't forget to commit and push the resulting figure files, so they display on GitHub.
+## Usage
+Example of a function
+
+
