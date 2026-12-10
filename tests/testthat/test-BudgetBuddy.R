@@ -41,3 +41,31 @@ test_that("student_spending dataset is available", {
   expect_true(is.data.frame(student_spending))
   expect_true(nrow(student_spending) > 0)
 })
+
+
+
+test_that("Check funding is not negative", {
+  
+  funding_bad <- c(
+    Government = 100000,
+    Investors = -50000,
+    Revenue = 30000
+  )
+  
+  expect_error(
+    analyze_firm_funding(funding_bad, departments)
+  )
+  
+})
+
+test_that("Check funding and department names are provided", {
+  
+  funding_bad <- c(100000, 50000, 30000)
+  departments_bad <- c(50000, 80000, 40000, 30000)
+  
+  expect_error(
+    analyze_firm_funding(funding_bad, departments_bad)
+  )
+  
+})
+
