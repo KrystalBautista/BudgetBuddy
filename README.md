@@ -22,51 +22,37 @@ devtools::install_github("KrystalBautista/BudgetBuddy")
 
 ## Usage
 
-Example of a function
+This package has 3 functions:
+
+For individual budgeting, allocate_budget() creates a budget based on
+income and expenses, and compare_budget() compares an individual’s
+allocated budget with actual spending.
+
+For business budgeting, analyze_firm_funding() analyzes organizational
+funding and departmental allocations.
 
 ``` r
-
+# Example of allocate_budget() using the student_spending dataset
 library(BudgetBuddy)
 
+data("student_spending")
 
-funding <- c(
-  Government = 100000,
-  Investors = 70000,
-  Revenue = 30000
+allocate_budget(
+   data = student_spending,
+   student = 2
 )
-
-departments <- c(
-  Marketing = 50000,
-  Operations = 80000,
-  Research = 40000,
-  Administration = 30000
-)
-
-result <- analyze_firm_funding(
-  funding_sources = funding,
-  department_allocations = departments
-)
-```
-
-``` r
-
-
-result$funding_distribution
-#>       source amount percentage
-#> 1 Government  1e+05         50
-#> 2  Investors  7e+04         35
-#> 3    Revenue  3e+04         15
-
-result$largest_funding_source
-#> [1] "Government"
-
-result$funding_dependency
-#> [1] 50
-
-result$department_distribution
-#>       department allocation percentage
-#> 1      Marketing      50000         25
-#> 2     Operations      80000         40
-#> 3       Research      40000         20
-#> 4 Administration      30000         15
+#>           Category Amount
+#> 1          housing  557.0
+#> 2             food  365.0
+#> 3   transportation   85.0
+#> 4   books_supplies  252.0
+#> 5    entertainment   74.0
+#> 6    personal_care   92.0
+#> 7       technology  226.0
+#> 8  health_wellness  129.0
+#> 9    miscellaneous   68.0
+#> 10         Savings    6.6
+#> 11   Entertainment    8.8
+#> 12        Personal    8.8
+#> 13           Extra    8.8
 ```
