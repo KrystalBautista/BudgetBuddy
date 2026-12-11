@@ -1,0 +1,121 @@
+---
+title: "Using the `analyze_firm_funding` function"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Using the BudgetBuddy package}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+
+
+## Introduction
+
+
+The analyze_firm_funding() function in BudgetBuddy is designed to examine an institution's funding composition and the distribution of financial resources across its departments.
+
+Institutions may receive funding from multiple sources, including government contributions, investors, and internally generated revenue. Understanding the proportion contributed by each source is important because it shows how an institution's financial resources are structured and whether a substantial share of its funding comes from a single source.
+
+
+Similarly, institutions allocate financial resources across different departments to support their activities. Examining these allocations helps administrators understand how the available departmental budget is distributed.
+
+The analyze_firm_funding() function addresses these two areas by calculating the percentage contribution of each funding source, identifying the largest funding source, measuring funding dependency, and calculating the percentage of total departmental allocations assigned to each department.
+
+
+### Getting started
+To use the function, first load BudgetBuddy:
+
+```{r}
+
+library(BudgetBuddy)
+
+```
+
+
+The analyze_firm_funding() function takes two arguments:
+
+`funding_sources`: A named numeric vector containing the financial contributions from different funding sources.
+
+`department_allocations`: A named numeric vector containing the amounts allocated to individual departments.
+
+
+Both arguments should contain non-negative, finite numerical values and have valid, unique names. Each vector should also have a positive total.
+
+The names identify the funding sources and departments, while the corresponding numeric values represent their financial amounts.
+
+The function uses these inputs to calculate two separate distributions: the institution's funding composition and its departmental budget allocation.
+
+
+
+
+
+
+
+
+## Example
+
+Consider an institution that receives financial contributions from three sources: Government, Investors, and Revenue.
+
+
+The institution distributes its departmental budget across Marketing, Operations, Research, and Administration.
+
+```{r}
+
+
+#First, define the funding sources
+funding <- c(
+  Government = 100000,
+  Investors = 70000,
+  Revenue = 30000
+)
+
+# define the departmental allocations.The total departmental allocation is also 200,000.
+departments <- c(
+  Marketing = 50000,
+  Operations = 80000,
+  Research = 40000,
+  Administration = 30000
+)
+
+
+result <- analyze_firm_funding(
+  funding_sources = funding,
+  department_allocations = departments
+)
+
+
+
+#The funding_distribution component calculates the percentage contribution of each funding source relative to total funding.
+result$funding_distribution
+
+
+# The largest_funding_source component identifies the funding source with the highest monetary contribution.
+
+result$largest_funding_source
+
+# The funding_dependency component measures the proportion of total funding contributed by the institution's largest funding source.
+
+result$funding_dependency
+
+#
+
+result$department_distribution
+
+
+
+```
+
+
+The results show that the organization receives 50% of its total funding from government sources, 35% from investors, and 15% from revenue. This indicates that government funding is the organization's largest source of financial support.
+
+This is important in planning for fluctuations related to funding which results in adjustments in the departmental funding allocation .
+
+
+
