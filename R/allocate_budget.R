@@ -135,4 +135,9 @@ allocate_budget <- function(income = NULL, expenses = NULL,
   )
   
   return(budget)
+  
 }
+
+
+
+

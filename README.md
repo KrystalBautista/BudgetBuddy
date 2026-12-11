@@ -7,8 +7,41 @@
 
 <!-- badges: end -->
 
-The `BudgetBuddy` package provides users with various key functions that
-allow them to analyze their overall financial situation.
+## Introduction
+
+Managing financial resources is an important part of maintaining financial 
+stability, whether for individuals, students, or institutions. However, 
+understanding available income, organizing expenses, setting aside savings, 
+and monitoring how money is spent can be challenging without a structured 
+approach. Similarly, institutions need ways to examine their funding sources 
+and understand how financial resources are distributed across departments.
+
+
+
+`BudgetBuddy` is an R package developed to help individuals and institutions 
+analyze their financial situation through a collection of functions designed 
+to examine different aspects of financial management. 
+
+
+
+The motivation behind BudgetBuddy is to make common financial planning and 
+analysis tasks more structured and accessible through R. Rather than requiring 
+users to perform each calculation manually, the package provides functions that
+process financial information and return organized results that users can 
+interpret and use in their financial decision-making.
+
+
+This package has 3 functions:
+
+For individual budgeting, `allocate_budget()` creates a budget based on
+income and expenses, and `compare_budget()` compares an individual’s
+allocated budget with actual spending.
+
+For business budgeting, `analyze_firm_funding()` analyzes  sources of 
+organizational funding and departmental allocations and outputs a data frame 
+with percentages forr each source of funds and department allocation.
+
+
 
 ## Installation
 
@@ -22,14 +55,31 @@ devtools::install_github("KrystalBautista/BudgetBuddy")
 
 ## Usage
 
-This package has 3 functions:
+`allocate_budget` uses an income-and-expense approach to construct a budget. 
+It accepts financial information either directly through the income and 
+expenses arguments or from a student dataset through the data argument.
 
-For individual budgeting, allocate_budget() creates a budget based on
-income and expenses, and compare_budget() compares an individual’s
-allocated budget with actual spending.
+Given a dataset, the function first selects the specified student 
+and retrieves their monthly income and financial aid. These two amounts are 
+added to determine the student's total available income. It then extracts the 
+student's expenses across nine categories: housing, food, transportation, 
+books and supplies, entertainment, personal care, technology, health and 
+wellness, and miscellaneous expenses.
 
-For business budgeting, analyze_firm_funding() analyzes organizational
-funding and departmental allocations.
+
+The function then calculates total expenses by summing the amounts across all 
+expense categories. Total expenses are subtracted from available income 
+to determine the remaining income.
+
+
+The remaining income is then divided into two portions. 
+First, the function calculates savings by multiplying the remaining income 
+by the specified savings_rate, which defaults to 20%. The amount left after 
+setting aside savings becomes the available spending money.
+
+
+
+### Example
 
 ``` r
 # Example of allocate_budget() using the student_spending dataset
@@ -56,3 +106,8 @@ allocate_budget(
 #> 12        Personal    8.8
 #> 13           Extra    8.8
 ```
+
+
+
+
+
