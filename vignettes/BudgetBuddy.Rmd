@@ -1,8 +1,8 @@
 ---
-title: "Using the BudgetBuddy package"
+title: "Which function is this vignette for?"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Using the BudgetBuddy package}
+  %\VignetteIndexEntry{Which function is this vignette for}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
