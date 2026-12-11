@@ -2,7 +2,7 @@
 title: "Using the `analyze_firm_funding` function"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Using the BudgetBuddy package}
+  %\VignetteIndexEntry{Using the `analyze_firm_funding` function}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
