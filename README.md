@@ -5,6 +5,7 @@
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/KrystalBautista/BudgetBuddy/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/KrystalBautista/BudgetBuddy/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 ## Introduction
@@ -38,6 +39,19 @@ For business budgeting, `analyze_firm_funding()` analyzes sources of
 organizational funding and departmental allocations and outputs a data
 frame with percentages forr each source of funds and department
 allocation.
+
+#### Time frame
+
+The BudgetBuddy functions are not restricted to a specific reporting
+period. Users can apply the functions to monthly, quarterly, or yearly
+financial data, provided that all relevant inputs correspond to the same
+time frame. The functions process the financial amounts supplied by the
+user and do not automatically convert between reporting periods.
+
+In the student budgeting example, income and expenses are treated as
+monthly amounts. However, users can also provide quarterly or yearly
+figures directly, provided that income and expenses represent the same
+reporting period.
 
 ## Installation
 
