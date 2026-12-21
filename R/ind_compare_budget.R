@@ -4,7 +4,7 @@
 #' spending to identify categories where spending exceeded
 #' or remained below the planned amount.
 #'
-#' @param budget A data frame returned by `allocate_budget()`
+#' @param budget A data frame returned by `ind_allocate_budget()`
 #'   containing Category and Amount columns.
 #' @param actual_spending A named numeric vector containing
 #'   actual spending amounts. Names must match the budget
@@ -16,14 +16,14 @@
 #' @examples
 #' expenses <- c(Housing = 900, Food = 300,
 #'               Transportation = 150)
-#' my_budget <- allocate_budget(3000, expenses)
+#' my_budget <- ind_allocate_budget(3000, expenses)
 #' actual <- c(Housing = 950, Food = 275,
 #'             Transportation = 180, Entertainment = 100,
 #'             Personal = 100, Extra = 100)
-#' compare_budget(my_budget, actual)
+#' ind_compare_budget(my_budget, actual)
 #'
 #' @export
-compare_budget <- function(budget, actual_spending) {
+ind_compare_budget <- function(budget, actual_spending) {
   
   if (!is.data.frame(budget) ||
       !all(c("Category", "Amount") %in% names(budget))) {
@@ -76,6 +76,7 @@ compare_budget <- function(budget, actual_spending) {
     Planned = planned,
     Actual = as.numeric(actual),
     Difference = as.numeric(difference),
-    Status = status
+    Status = status,
+    row.names = NULL
   )
 }

@@ -1,4 +1,4 @@
-test_that("compare_budget calculates spending differences", {
+test_that("ind_compare_budget calculates spending differences", {
   
   budget <- data.frame(
     Category = c("Housing", "Food", "Savings"),
@@ -10,7 +10,7 @@ test_that("compare_budget calculates spending differences", {
     Food = 275
   )
   
-  result <- compare_budget(budget, actual)
+  result <- ind_compare_budget(budget, actual)
   
   expect_equal(result$Planned, c(900, 300))
   expect_equal(result$Actual, c(950, 275))
@@ -21,7 +21,7 @@ test_that("compare_budget calculates spending differences", {
   )
 })
 
-test_that("compare_budget rejects invalid inputs", {
+test_that("ind_compare_budget rejects invalid inputs", {
   
   budget <- data.frame(
     Category = c("Housing", "Savings"),
@@ -29,11 +29,11 @@ test_that("compare_budget rejects invalid inputs", {
   )
   
   expect_error(
-    compare_budget(budget, c(Housing = -100))
+    ind_compare_budget(budget, c(Housing = -100))
   )
   
   expect_error(
-    compare_budget(budget, c(Food = 100))
+    ind_compare_budget(budget, c(Food = 100))
   )
 })
 
@@ -71,7 +71,7 @@ test_that("Check funding and department names are provided", {
 })
 
 
-test_that("allocate_budget calculates budget correctly", {
+test_that("ind_allocate_budget calculates budget correctly", {
   
   income <- 3000
   
@@ -81,7 +81,7 @@ test_that("allocate_budget calculates budget correctly", {
     Transportation = 150
   )
   
-  result <- allocate_budget(income, expenses)
+  result <- ind_allocate_budget(income, expenses)
   
   # Check categories
   expect_equal(
@@ -110,7 +110,7 @@ test_that("allocate_budget uses custom savings rate", {
     Food = 300
   )
   
-  result <- allocate_budget(
+  result <- ind_allocate_budget(
     income,
     expenses,
     savings_rate = 0.10
@@ -127,7 +127,7 @@ test_that("allocate_budget uses custom savings rate", {
 
 test_that("allocate_budget works with student_spending dataset", {
   
-  result <- allocate_budget(
+  result <- ind_allocate_budget(
     data = student_spending,
     student = 2
   )
@@ -139,7 +139,7 @@ test_that("allocate_budget works with student_spending dataset", {
 })
 
 
-test_that("allocate_budget rejects invalid inputs", {
+test_that("ind_allocate_budget rejects invalid inputs", {
   
   expenses <- c(
     Housing = 900,
@@ -147,40 +147,40 @@ test_that("allocate_budget rejects invalid inputs", {
   )
   
   # Missing income or expenses
-  expect_error(allocate_budget(income = 3000))
-  expect_error(allocate_budget(expenses = expenses))
+  expect_error(ind_allocate_budget(income = 3000))
+  expect_error(ind_allocate_budget(expenses = expenses))
   
   # Invalid income
-  expect_error(allocate_budget(0, expenses))
-  expect_error(allocate_budget(-1000, expenses))
+  expect_error(ind_allocate_budget(0, expenses))
+  expect_error(ind_allocate_budget(-1000, expenses))
   
   # Invalid expenses
-  expect_error(allocate_budget(3000, c(Housing = -100)))
-  expect_error(allocate_budget(3000, c(Housing = NA)))
+  expect_error(ind_allocate_budget(3000, c(Housing = -100)))
+  expect_error(ind_allocate_budget(3000, c(Housing = NA)))
   
   # Invalid savings rate
-  expect_error(allocate_budget(3000, expenses, savings_rate = -0.1))
-  expect_error(allocate_budget(3000, expenses, savings_rate = 1.5))
+  expect_error(ind_allocate_budget(3000, expenses, savings_rate = -0.1))
+  expect_error(ind_allocate_budget(3000, expenses, savings_rate = 1.5))
   
   # Expenses exceed income
   expect_error(
-    allocate_budget(1000, c(Housing = 1200))
+    ind_allocate_budget(1000, c(Housing = 1200))
   )
 })
 
 
-test_that("allocate_budget rejects invalid student numbers", {
+test_that("ind_allocate_budget rejects invalid student numbers", {
   
   expect_error(
-    allocate_budget(data = student_spending, student = 0)
+    ind_allocate_budget(data = student_spending, student = 0)
   )
   
   expect_error(
-    allocate_budget(data = student_spending, student = nrow(student_spending) + 1)
+    ind_allocate_budget(data = student_spending, student = nrow(student_spending) + 1)
   )
   
   expect_error(
-    allocate_budget(data = student_spending, student = 1.5)
+    ind_allocate_budget(data = student_spending, student = 1.5)
   )
 })
 
