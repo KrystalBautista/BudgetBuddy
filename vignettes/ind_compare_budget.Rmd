@@ -69,7 +69,7 @@ actual <- c(
   Food = 275,
   Transportation = 180,
   `Clothing and Laundry` = 85,
-  Subscriptions = 25
+  Subscriptions = 25,
   Entertainment = 400,
   Personal = 350,
   Extra = 300
