@@ -23,8 +23,7 @@ devtools::load_all(".")
 
 ## Introduction
 
-Managing financial resources is an important part of maintaining financial stability, whether for individuals, students, or institutions. However, understanding available income, organizing expenses, setting aside savings, and monitoring how money is spent can be challenging without a structured approach. Similarly, institutions need ways to examine their funding
-sources and understand how financial resources are distributed across departments.
+Managing financial resources is an important part of maintaining financial stability, whether for individuals, students, or institutions. However, understanding available income, organizing expenses, setting aside savings, and monitoring how money is spent can be challenging without a structured approach. Similarly, institutions need ways to examine their funding sources and understand how financial resources are distributed across departments.
 
 
 
@@ -65,7 +64,7 @@ devtools::install_github("KrystalBautista/BudgetBuddy")
 
 It accepts financial information either directly through the income and expenses arguments or from a student dataset through the data argument.
 
-Given a dataset, the function first selects the specified student and retrieves their monthly income and financial aid. These two amounts are added to determine the student's total available income. It then extracts the student's expenses across twelve categories: housing, food, transportation, books and supplies, entertainment, personal care, technology, health and wellness, and miscellaneous expenses.
+Given a dataset, the function first selects the specified student and retrieves their monthly income and financial aid. These two amounts are added to determine the student's total available income. It then extracts the student's expenses across twelve categories: housing, utilities and bills, food, transportation, books and supplies, entertainment, personal care, technology, health and wellness, clothing and laundry, subscriptions, and miscellaneous expenses.
 
 
 The function then calculates total expenses by summing the amounts across all expense categories. Total expenses are subtracted from available income to determine the remaining income.

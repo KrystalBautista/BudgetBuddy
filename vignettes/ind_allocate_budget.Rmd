@@ -17,9 +17,9 @@ knitr::opts_chunk$set(
 
 # Introduction
 
-Managing money as a student can be challenging, especially when balancing monthly income, financial aid, and everyday expenses. The `allocate_budget()` function in BudgetBuddy helps students create a monthly budget by organizing their expenses, calculating their remaining income, and allocating money towards savings and additional spending categories.
+Managing money as a student can be challenging, especially when balancing monthly income, financial aid, and everyday expenses. The `ind_allocate_budget()` function in BudgetBuddy helps students create a monthly budget by organizing their expenses, calculating their remaining income, and allocating money towards savings and additional spending categories.
 
-This vignette demonstrates how to use `allocate_budget()` with both personal financial information and the included `student_spending` dataset.The function does not automatically convert between monthly, quarterly, or yearly amounts. Income and expenses must be entered using the same time frame.
+This vignette demonstrates how to use `ind_allocate_budget()` with both personal financial information and the included `student_spending` dataset.The function does not automatically convert between monthly, quarterly, or yearly amounts. Income and expenses must be entered using the same time frame.
 
 # 1. Creating a Budget Using Personal Information
 

@@ -74,9 +74,10 @@ expenses arguments or from a student dataset through the data argument.
 Given a dataset, the function first selects the specified student and
 retrieves their monthly income and financial aid. These two amounts are
 added to determine the student’s total available income. It then
-extracts the student’s expenses across twelve categories: housing, food,
-transportation, books and supplies, entertainment, personal care,
-technology, health and wellness, and miscellaneous expenses.
+extracts the student’s expenses across twelve categories: housing,
+utilities and bills, food, transportation, books and supplies,
+entertainment, personal care, technology, health and wellness, clothing
+and laundry, subscriptions, and miscellaneous expenses.
 
 The function then calculates total expenses by summing the amounts
 across all expense categories. Total expenses are subtracted from

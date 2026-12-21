@@ -101,7 +101,7 @@ test_that("ind_allocate_budget calculates budget correctly", {
 })
 
 
-test_that("allocate_budget uses custom savings rate", {
+test_that("ind_allocate_budget uses custom savings rate", {
   
   income <- 3000
   
@@ -125,7 +125,7 @@ test_that("allocate_budget uses custom savings rate", {
 })
 
 
-test_that("allocate_budget works with student_spending dataset", {
+test_that("ind_allocate_budget works with student_spending dataset", {
   
   result <- ind_allocate_budget(
     data = student_spending,
