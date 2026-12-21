@@ -13,6 +13,11 @@
 #' a budget based on an individual student's financial information.
 #' This function can help students understand their spending,
 #' manage their income, and plan how much money to save.
+#' 
+#' Expense categories include housing, utilities and bills, food, 
+#' transportation, books and supplies, entertainment, personal care,
+#' technology, health and wellness, clothing and laundry, subscriptions,
+#' and miscellaneous expenses.
 #'
 #' @param income A numeric value representing the user's
 #' monthly income. Can be left NULL when using the dataset.
@@ -35,13 +40,16 @@
 #' # Example using user input
 #' monthly_expenses <- c(
 #'   Housing = 900,
-#'   Utilities = 100,
+#'   Utilities = 75,
+#'   Bills = 50,
 #'   Food = 300,
 #'   Transportation = 150,
-#'   Bills = 100
+#'   `Books and Supplies` = 75,
+#'   `Clothing and Laundry` = 50,
+#'   Subscriptions = 25
 #' )
 #'
-#' allocate_budget(
+#' ind_allocate_budget(
 #'   income = 3000,
 #'   expenses = monthly_expenses
 #' )
@@ -49,7 +57,7 @@
 #' # Example using the student_spending dataset
 #' data("student_spending")
 #'
-#' allocate_budget(
+#' ind_allocate_budget(
 #'   data = student_spending,
 #'   student = 2
 #' )
@@ -59,8 +67,7 @@
 #'
 #' @export
 
-
-allocate_budget <- function(income = NULL, expenses = NULL,
+ind_allocate_budget <- function(income = NULL, expenses = NULL,
                             savings_rate = 0.20,
                             data = NULL, student = 1) {
   
@@ -78,10 +85,10 @@ allocate_budget <- function(income = NULL, expenses = NULL,
     
     # Get expense categories
     expense_columns <- c(
-      "housing", "food", "transportation",
-      "books_supplies", "entertainment",
-      "personal_care", "technology",
-      "health_wellness", "miscellaneous"
+      "housing", "utilities_bills", "food", "transportation",
+      "books_supplies", "entertainment", "personal_care", "technology",
+      "health_wellness", "clothing_laundry", "subscriptions", 
+      "miscellaneous"
     )
     
     expenses <- as.numeric(data[student, expense_columns])
