@@ -29,16 +29,21 @@ provides functions that process financial information and return
 organized results that users can interpret and use in their financial
 decision-making.
 
-This package has 3 functions:
+This package has 4 functions:
 
 For individual budgeting, `ind_allocate_budget()` creates a budget based
 on income and expenses, and `ind_compare_budget()` compares an
 individual’s allocated budget with actual spending.
 
-For business budgeting, `analyze_firm_funding()` analyzes sources of
+For business budgeting, `analyze_org_funding()` analyzes sources of
 organizational funding and departmental allocations and outputs a data
-frame with percentages forr each source of funds and department
-allocation.
+frame with percentages for each source of funds and department
+allocation. And `org_sustainability_simulation()` which uses Monte Carlo
+simulation to estimate an institution’s financial sustainability by
+modeling how its cash balance may change over time as funding, revenue,
+and expenses fluctuate. It estimates the probability of remaining
+financially operational, the risk of falling below a minimum cash
+threshold, and the expected ending cash balance.
 
 #### Time frame
 
