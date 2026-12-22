@@ -1,9 +1,7 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
-<<<<<<< HEAD
-=======
 ^README\.Rmd$
 ^README_files$
 ^doc$
 ^Meta$
->>>>>>> 9f1b4b18ca6b70ac041f7b493b906d69fb5081ef
+^\.github$

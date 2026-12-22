@@ -1,0 +1,133 @@
+---
+title: "Using the `org_sustainability_simulation` function"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Using the `org_sustainability_simulation` function}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+
+```{r, include = FALSE}
+
+#simulate_financial_sustainability,original name of the function
+
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+
+library(BudgetBuddy)
+```
+
+
+
+
+## Introduction
+
+
+The `org_sustainability_simulation()` function in BudgetBuddy is designed to assess an institution's financial sustainability by simulating how its cash balance may change over a specified period.
+
+Institutions rely on funding, internally generated revenue, and other financial resources to cover their operating expenses. However, these financial resources may change over time due to fluctuations in funding, revenue growth, and rising expenses. Understanding how these changes could affect an institution's cash balance is important for evaluating its ability to maintain operations and meet its financial obligations.
+
+The `org_sustainability_simulation()` function addresses these concerns by using Monte Carlo simulation to model possible changes in an institution's cash balance over time. It estimates the probability that an institution will remain operational by maintaining its cash balance above a specified minimum threshold, calculates the probability of financial failure, and summarizes the average and median ending cash balances across simulations. This allows administrators to explore different financial scenarios and assess potential risks to the institution's financial sustainability.
+
+
+## Getting started
+To use the function, first load BudgetBuddy: `library(BudgetBuddy)`
+
+
+The `org_sustainability_simulation()` function takes four required arguments:
+
+
+- `initial_cash`: The institution's starting cash balance.
+- `monthly_funding`: The amount of funding the institution receives each month.
+- `monthly_revenue`: The institution's monthly revenue from other sources.
+- `monthly_expenses`: The institution's monthly operating expenses.
+
+
+The function also accepts optional arguments that allow users to customize the simulation:
+- `months`: The number of months over which financial sustainability is simulated (default is 12).
+- `simulations`: The number of simulation runs to perform (default is 10,000).
+- `minimum_cash`: The minimum cash balance the institution must maintain to remain operational (default is 0).
+- `annual_funding_change`: The expected annual percentage change in funding (default is 0).
+- `annual_revenue_growth`: The expected annual revenue growth rate (default is 0).
+- `annual_inflation`: The expected annual inflation rate affecting expenses (default is 0.03).
+- `funding_volatility`, `revenue_volatility`, and `expense_volatility`: The standard deviations representing uncertainty in monthly funding, revenue, and expenses, respectively.
+
+All monetary inputs must be finite and non-negative. The number of months and simulations must be positive whole numbers. Annual change rates must be greater than -1, and volatility values must be non-negative.
+
+The function uses these inputs to simulate possible changes in the institution's cash balance over time. It then summarizes the results by estimating the probability of remaining operational, the probability of financial failure, and the average and median ending cash balances across the simulations.
+
+
+
+## Example
+
+Consider an institution with an initial cash balance of $100,000. The institution receives $50,000 in monthly funding and generates an additional $20,000 in monthly revenue, while incurring $60,000 in monthly operating expenses.
+
+The institution wants to assess its financial sustainability over a 24-month period using 10,000 simulations. It sets a minimum cash balance of $15,000 to maintain operations and considers the possibility of a 2% annual decrease in funding, 3% annual revenue growth, and 4% annual inflation. The simulation also accounts for uncertainty in funding, revenue, and expenses through their respective volatility assumptions.
+
+
+```{r}
+
+set.seed(123)
+
+institution_results <- 
+  
+#simulate_financial_sustainability
+org_sustainability_simulation(
+initial_cash = 100000,
+monthly_funding = 50000,
+ monthly_revenue = 20000,
+ monthly_expenses = 60000,
+ months = 24,
+ simulations = 10000,
+ minimum_cash = 15000,
+ annual_funding_change = -0.02,
+  annual_revenue_growth = 0.03,
+  annual_inflation = 0.04,
+  funding_volatility = 0.08,
+  revenue_volatility = 0.06,
+   expense_volatility = 0.03
+   )
+ 
+ 
+ institution_results$probability_operational
+ institution_results$probability_failure
+institution_results$average_ending_cash
+ institution_results$median_ending_cash
+
+
+
+
+```
+
+
+#### Results
+
+
+The simulation produced the following results:
+
+- Probability of remaining operational: `0.8016 (80.16%)` – The institution has an estimated 80.16% probability of maintaining its cash balance at or above the minimum required threshold of $15,000 throughout the 24-month period.
+
+- Probability of financial failure: 0.1984 (19.84%) – There is an estimated 19.84% probability that the institution's cash balance will fall below the $15,000 minimum at some point during the simulation period.
+
+- Average ending cash balance: $271,115.90 – Across the 10,000 simulations, the institution's average cash balance at the end of the 24-month period was approximately $271,115.90.
+
+- Median ending cash balance: $249,061.40 – Half of the simulations produced an ending cash balance below approximately $249,061.40, while the other half produced a balance above this amount.
+
+
+ The results suggest that the institution has a relatively high probability of remaining operational over the 24-month period. However, the 19.84% probability of financial failure indicates that there is still a meaningful risk of its cash balance falling below the required minimum. The average ending cash balance is higher than the median, suggesting that some simulations produced particularly high ending balances that increased the average.
+
+These results are estimates based on the financial assumptions and uncertainty levels specified in the simulation. They should be interpreted as possible financial scenarios rather than guaranteed predictions of the institution's future financial position.
+
+
+
+
+
+
+
+
+
+
+
