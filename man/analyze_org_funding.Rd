@@ -42,6 +42,6 @@ departments <- c(
   Administration = 30000
 )
 
-analyze_firm_funding(funding, departments)
+analyze_org_funding(funding, departments)
 
 }
