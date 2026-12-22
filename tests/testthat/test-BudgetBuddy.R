@@ -54,7 +54,7 @@ test_that("Check funding is not negative", {
   )
   
   expect_error(
-    analyze_firm_funding(funding_bad, departments)
+    analyze_org_funding(funding_bad, departments)
   )
   
 })
@@ -65,7 +65,7 @@ test_that("Check funding and department names are provided", {
   departments_bad <- c(50000, 80000, 40000, 30000)
   
   expect_error(
-    analyze_firm_funding(funding_bad, departments_bad)
+    analyze_org_funding(funding_bad, departments_bad)
   )
   
 })

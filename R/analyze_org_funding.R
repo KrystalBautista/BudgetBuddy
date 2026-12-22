@@ -1,4 +1,4 @@
-#' @title Analyze Firm Funding
+#' @title Analyze Organization Funding
 #' @description
 #' Analyze Organizational Funding and Departmental Allocations
 #' 
@@ -41,7 +41,7 @@
 #' analyze_firm_funding(funding, departments)
 #'
 #' @export
-analyze_firm_funding <- function(
+analyze_org_funding <- function(
     funding_sources,
     department_allocations
 ) {
