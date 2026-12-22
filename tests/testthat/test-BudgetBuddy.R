@@ -184,3 +184,138 @@ test_that("allocate_budget rejects invalid student numbers", {
   )
 })
 
+
+test_that("org_sustainability_simulation returns the expected outputs", {
+  set.seed(123)
+  
+  result <- org_sustainability_simulation(
+    initial_cash = 1000,
+    monthly_funding = 100,
+    monthly_revenue = 50,
+    monthly_expenses = 75,
+    months = 12,
+    simulations = 100
+  )
+  
+  expect_named(result, c(
+    "probability_operational",
+    "probability_failure",
+    "average_ending_cash",
+    "median_ending_cash",
+    "results",
+    "cash_paths",
+    "assumptions"
+  ))
+  
+  expect_equal(length(result$probability_operational), 1)
+  expect_equal(length(result$probability_failure), 1)
+  
+  expect_true(result$probability_operational >= 0)
+  expect_true(result$probability_operational <= 1)
+  
+  expect_true(result$probability_failure >= 0)
+  expect_true(result$probability_failure <= 1)
+  
+  expect_equal(
+    result$probability_operational + result$probability_failure,
+    1
+  )
+  
+  expect_equal(nrow(result$results), 100)
+  expect_equal(dim(result$cash_paths), c(100, 12))
+})
+
+
+test_that("org_sustainability_simulation calculates cash balances correctly", {
+  result <- org_sustainability_simulation(
+    initial_cash = 1000,
+    monthly_funding = 100,
+    monthly_revenue = 50,
+    monthly_expenses = 75,
+    months = 3,
+    simulations = 10,
+    
+    # Remove annual changes
+    annual_funding_change = 0,
+    annual_revenue_growth = 0,
+    annual_inflation = 0,
+    
+    # Remove random variation
+    funding_volatility = 0,
+    revenue_volatility = 0,
+    expense_volatility = 0
+  )
+  
+  # Cash increases by 75 each month.
+  expect_equal(
+    result$cash_paths[1, ],
+    c(1075, 1150, 1225)
+  )
+  
+  expect_equal(result$average_ending_cash, 1225)
+  expect_equal(result$median_ending_cash, 1225)
+  
+  expect_equal(result$probability_operational, 1)
+  expect_equal(result$probability_failure, 0)
+})
+
+test_that("org_sustainability_simulation identifies financial failure", {
+  result <- org_sustainability_simulation(
+    initial_cash = 1000,
+    monthly_funding = 100,
+    monthly_revenue = 50,
+    monthly_expenses = 75,
+    months = 3,
+    simulations = 10,
+    minimum_cash = 1100,
+    funding_volatility = 0,
+    revenue_volatility = 0,
+    expense_volatility = 0
+  )
+  
+  expect_equal(result$probability_operational, 0)
+  expect_equal(result$probability_failure, 1)
+})
+
+
+test_that("org_sustainability_simulation rejects invalid inputs", {
+  expect_error(
+    org_sustainability_simulation(
+      initial_cash = -100,
+      monthly_funding = 100,
+      monthly_revenue = 50,
+      monthly_expenses = 75
+    )
+  )
+  
+  expect_error(
+    org_sustainability_simulation(
+      initial_cash = 1000,
+      monthly_funding = 100,
+      monthly_revenue = 50,
+      monthly_expenses = 75,
+      months = 0
+    )
+  )
+  
+  expect_error(
+    org_sustainability_simulation(
+      initial_cash = 1000,
+      monthly_funding = 100,
+      monthly_revenue = 50,
+      monthly_expenses = 75,
+      simulations = 0
+    )
+  )
+  
+  expect_error(
+    org_sustainability_simulation(
+      initial_cash = 1000,
+      monthly_funding = 100,
+      monthly_revenue = 50,
+      monthly_expenses = 75,
+      funding_volatility = -0.05
+    )
+  )
+})
+
