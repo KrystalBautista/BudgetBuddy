@@ -111,6 +111,7 @@
 #' 
 #' 
 #' @export
+#' @importFrom stats rnorm median
 org_sustainability_simulation <- function(
     initial_cash,
     monthly_funding,

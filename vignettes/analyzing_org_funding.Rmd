@@ -1,8 +1,8 @@
 ---
-title: "Using the `analyze_firm_funding` function"
+title: "Using the `analyze_org_funding` function"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Using the `analyze_firm_funding` function}
+  %\VignetteIndexEntry{Using the `analyze_org_funding` function}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -19,14 +19,14 @@ knitr::opts_chunk$set(
 ## Introduction
 
 
-The analyze_firm_funding() function in BudgetBuddy is designed to examine an institution's funding composition and the distribution of financial resources across its departments.
+The analyze_org_funding() function in BudgetBuddy is designed to examine an institution's funding composition and the distribution of financial resources across its departments.
 
 Institutions may receive funding from multiple sources, including government contributions, investors, and internally generated revenue. Understanding the proportion contributed by each source is important because it shows how an institution's financial resources are structured and whether a substantial share of its funding comes from a single source.
 
 
 Similarly, institutions allocate financial resources across different departments to support their activities. Examining these allocations helps administrators understand how the available departmental budget is distributed.
 
-The analyze_firm_funding() function addresses these two areas by calculating the percentage contribution of each funding source, identifying the largest funding source, measuring funding dependency, and calculating the percentage of total departmental allocations assigned to each department.
+The analyze_org_funding() function addresses these two areas by calculating the percentage contribution of each funding source, identifying the largest funding source, measuring funding dependency, and calculating the percentage of total departmental allocations assigned to each department.
 
 
 ### Getting started
@@ -39,7 +39,7 @@ library(BudgetBuddy)
 ```
 
 
-The analyze_firm_funding() function takes two arguments:
+The analyze_org_funding() function takes two arguments:
 
 `funding_sources`: A named numeric vector containing the financial contributions from different funding sources.
 
@@ -85,7 +85,7 @@ departments <- c(
 )
 
 
-result <- analyze_firm_funding(
+result <- analyze_org_funding(
   funding_sources = funding,
   department_allocations = departments
 )
