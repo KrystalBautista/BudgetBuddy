@@ -11,12 +11,15 @@ vignette: >
 ```{r, include = FALSE}
 
 #simulate_financial_sustainability,original name of the function
-devtools::load_all()
+
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
 )
+
+library(BudgetBuddy)
 ```
+
 
 
 
@@ -31,14 +34,7 @@ The `org_sustainability_simulation()` function addresses these concerns by using
 
 
 ## Getting started
-To use the function, first load BudgetBuddy:
-
-```{r}
-
-library(BudgetBuddy)
-
-```
-
+To use the function, first load BudgetBuddy: `library(BudgetBuddy)`
 
 
 The `org_sustainability_simulation()` function takes four required arguments:
