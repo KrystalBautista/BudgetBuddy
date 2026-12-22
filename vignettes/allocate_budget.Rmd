@@ -1,0 +1,211 @@
+---
+title: "Creating a Student Budget"
+author: "BudgetBuddy"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Creating a Student Budget}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+# Introduction
+
+Managing money as a student can be challenging, especially when balancing monthly income, financial aid, and everyday expenses. The `allocate_budget()` function in BudgetBuddy helps students create a monthly budget by organizing their expenses, calculating their remaining income, and allocating money towards savings and additional spending categories.
+
+This vignette demonstrates how to use `allocate_budget()` with both personal financial information and the included `student_spending` dataset.
+
+# 1. Creating a Budget Using Personal Information
+
+The `allocate_budget()` function allows users to enter their monthly income and expenses manually.
+
+The function takes the following main arguments:
+
+- `income`: The user's total monthly income.
+- `expenses`: A named numeric vector containing monthly expenses.
+- `savings_rate`: The percentage of remaining income allocated to savings. The default is 0.20 (20%).
+
+For example, suppose a student receives $3,000 per month and has the following expenses:
+
+```{r}
+library(BudgetBuddy)
+
+monthly_expenses <- c(
+  Housing = 900,
+  Utilities = 100,
+  Food = 300,
+  Transportation = 150,
+  Bills = 100
+)
+
+monthly_income <- 3000
+```
+
+The student can create a budget by providing their income and expenses:
+
+```{r}
+my_budget <- allocate_budget(
+  income = monthly_income,
+  expenses = monthly_expenses
+)
+
+my_budget
+```
+
+The function returns a data frame containing each expense category and its allocated amount.
+
+# 2. Understanding the Budget Breakdown
+
+The function calculates the total expenses and subtracts them from the student's monthly income to determine how much money remains.
+
+In this example, the total expenses are:
+
+```{r}
+total_expenses <- sum(monthly_expenses)
+
+total_expenses
+```
+
+The remaining income is calculated as:
+
+```{r}
+remaining_income <- monthly_income - total_expenses
+
+remaining_income
+```
+
+By default, 20% of the remaining income is allocated to savings:
+
+```{r}
+savings <- remaining_income * 0.20
+
+savings
+```
+
+The remaining spending money is then divided equally between three additional categories:
+
+- Entertainment
+- Personal
+- Extra
+
+These categories help students plan for expenses that may not be included in their regular monthly bills.
+
+The resulting budget can be viewed by category:
+
+```{r}
+my_budget
+```
+
+# 3. Changing the Savings Rate
+
+Users can customize the percentage of their remaining income allocated to savings by changing the `savings_rate` argument.
+
+For example, a student who wants to save 30% of their remaining income can use:
+
+```{r}
+high_savings_budget <- allocate_budget(
+  income = monthly_income,
+  expenses = monthly_expenses,
+  savings_rate = 0.30
+)
+
+high_savings_budget
+```
+
+Increasing the savings rate reduces the amount of money available for entertainment, personal expenses, and extra spending.
+
+Users can also allocate a smaller percentage to savings:
+
+```{r}
+low_savings_budget <- allocate_budget(
+  income = monthly_income,
+  expenses = monthly_expenses,
+  savings_rate = 0.10
+)
+
+low_savings_budget
+```
+
+This allows students to compare different savings strategies and decide how much of their remaining income they want to save.
+
+# 4. Using the student_spending Dataset
+
+BudgetBuddy also includes a dataset called `student_spending`, which contains financial information for students.
+
+Instead of manually entering income and expenses, users can generate a budget using information from this dataset.
+
+First, load the dataset:
+
+```{r}
+data("student_spending")
+```
+
+Users can view the available information:
+
+```{r}
+head(student_spending)
+```
+
+To create a budget for a student, provide the dataset and the student's row number:
+
+```{r, eval=FALSE}
+student_budget <- allocate_budget(
+  data = student_spending,
+  student = 2
+)
+
+student_budget
+```
+
+The function automatically combines monthly income and financial aid, retrieves the student's expenses, and calculates their budget.
+
+The example above assumes that student 2 has sufficient income to cover their expenses. If expenses exceed income, the function returns an error.
+
+# 5. Handling Invalid Financial Information
+
+The function also includes validation to help prevent incorrect budgets from being created.
+
+For example, income must be positive, expenses cannot be negative, and the savings rate must be between 0 and 1.
+
+The following examples demonstrate invalid inputs:
+
+```{r, error=TRUE}
+allocate_budget(
+  income = -1000,
+  expenses = monthly_expenses
+)
+```
+
+```{r, error=TRUE}
+allocate_budget(
+  income = 3000,
+  expenses = monthly_expenses,
+  savings_rate = 1.5
+)
+```
+
+The function also prevents users from creating a budget when their total expenses exceed their income.
+
+```{r, error=TRUE}
+allocate_budget(
+  income = 1000,
+  expenses = c(
+    Housing = 900,
+    Food = 300
+  )
+)
+```
+
+These checks help ensure that the resulting budget contains valid financial values.
+
+# Conclusion
+
+The `allocate_budget()` function provides students with a simple way to organize their monthly finances. By entering their income and expenses, users can calculate their remaining income, allocate money towards savings, and divide their remaining spending money into additional categories.
+
+Users can also adjust their savings rate or use the included `student_spending` dataset to generate budgets from existing student financial information.

@@ -1,0 +1,66 @@
+---
+title: "Using the BudgetBuddy package"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Using the BudgetBuddy package}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(BudgetBuddy)
+```
+
+
+
+In this example, the sources of funding which are Government, Investors and Revenue show the level of reliance on each source of funding .
+
+
+For example, in this case,this firm's source of funding is 50% from the Government. What happens to department allocation of funds when there is an increase/ decrease in funding? 
+```{r}
+
+funding <- c(
+  Government = 100000,
+  Investors = 70000,
+  Revenue = 30000
+)
+
+departments <- c(
+  Marketing = 50000,
+  Operations = 80000,
+  Research = 40000,
+  Administration = 30000
+)
+
+result <- analyze_firm_funding(
+  funding_sources = funding,
+  department_allocations = departments
+)
+
+
+
+
+result$funding_distribution
+
+result$largest_funding_source
+
+result$funding_dependency
+
+result$department_distribution
+
+
+
+```
+
+
+
+
+
+

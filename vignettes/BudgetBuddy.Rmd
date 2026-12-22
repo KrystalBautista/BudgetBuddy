@@ -1,8 +1,8 @@
 ---
-title: "Using the R.Package.Project package"
+title: "Using the BudgetBuddy package"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Using the R.Package.Project package}
+  %\VignetteIndexEntry{Using the BudgetBuddy package}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -15,7 +15,7 @@ knitr::opts_chunk$set(
 ```
 
 ```{r setup}
-library(R.Package.Project)
+library(BudgetBuddy)
 ```
 
 
