@@ -17,13 +17,13 @@ knitr::opts_chunk$set(
 
 # Introduction
 
-Managing money as a student can be challenging, especially when balancing monthly income, financial aid, and everyday expenses. The `allocate_budget()` function in BudgetBuddy helps students create a monthly budget by organizing their expenses, calculating their remaining income, and allocating money towards savings and additional spending categories.
+Managing money as a student can be challenging, especially when balancing monthly income, financial aid, and everyday expenses. The `ind_allocate_budget()` function in BudgetBuddy helps students create a monthly budget by organizing their expenses, calculating their remaining income, and allocating money towards savings and additional spending categories.
 
-This vignette demonstrates how to use `allocate_budget()` with both personal financial information and the included `student_spending` dataset.
+This vignette demonstrates how to use `ind_allocate_budget()` with both personal financial information and the included `student_spending` dataset.The function does not automatically convert between monthly, quarterly, or yearly amounts. Income and expenses must be entered using the same time frame.
 
 # 1. Creating a Budget Using Personal Information
 
-The `allocate_budget()` function allows users to enter their monthly income and expenses manually.
+The `ind_allocate_budget()` function allows users to enter their monthly income and expenses manually.
 
 The function takes the following main arguments:
 
@@ -38,19 +38,28 @@ library(BudgetBuddy)
 
 monthly_expenses <- c(
   Housing = 900,
-  Utilities = 100,
+  `Utilities and Bills` = 200,
   Food = 300,
   Transportation = 150,
-  Bills = 100
+  `Books and Supplies` = 50,
+  Entertainment = 75,
+  `Personal Care` = 50,
+  Technology = 50,
+  `Health and Wellness` = 50,
+  `Clothing and Laundry` = 75,
+  Subscriptions = 25,
+  Miscellaneous = 25
 )
 
 monthly_income <- 3000
 ```
+Utilities and bills are combined into one category. The budget also includes additional common student expenses, such as clothing and laundry and subscriptions. These categories help account for costs students may otherwise overlook.
+
 
 The student can create a budget by providing their income and expenses:
 
 ```{r}
-my_budget <- allocate_budget(
+my_budget <- ind_allocate_budget(
   income = monthly_income,
   expenses = monthly_expenses
 )
@@ -109,7 +118,7 @@ Users can customize the percentage of their remaining income allocated to saving
 For example, a student who wants to save 30% of their remaining income can use:
 
 ```{r}
-high_savings_budget <- allocate_budget(
+high_savings_budget <- ind_allocate_budget(
   income = monthly_income,
   expenses = monthly_expenses,
   savings_rate = 0.30
@@ -123,7 +132,7 @@ Increasing the savings rate reduces the amount of money available for entertainm
 Users can also allocate a smaller percentage to savings:
 
 ```{r}
-low_savings_budget <- allocate_budget(
+low_savings_budget <- ind_allocate_budget(
   income = monthly_income,
   expenses = monthly_expenses,
   savings_rate = 0.10
@@ -155,7 +164,7 @@ head(student_spending)
 To create a budget for a student, provide the dataset and the student's row number:
 
 ```{r, eval=FALSE}
-student_budget <- allocate_budget(
+student_budget <- ind_allocate_budget(
   data = student_spending,
   student = 2
 )
@@ -176,14 +185,14 @@ For example, income must be positive, expenses cannot be negative, and the savin
 The following examples demonstrate invalid inputs:
 
 ```{r, error=TRUE}
-allocate_budget(
+ind_allocate_budget(
   income = -1000,
   expenses = monthly_expenses
 )
 ```
 
 ```{r, error=TRUE}
-allocate_budget(
+ind_allocate_budget(
   income = 3000,
   expenses = monthly_expenses,
   savings_rate = 1.5
@@ -193,7 +202,7 @@ allocate_budget(
 The function also prevents users from creating a budget when their total expenses exceed their income.
 
 ```{r, error=TRUE}
-allocate_budget(
+ind_allocate_budget(
   income = 1000,
   expenses = c(
     Housing = 900,
@@ -206,6 +215,6 @@ These checks help ensure that the resulting budget contains valid financial valu
 
 # Conclusion
 
-The `allocate_budget()` function provides students with a simple way to organize their monthly finances. By entering their income and expenses, users can calculate their remaining income, allocate money towards savings, and divide their remaining spending money into additional categories.
+The `ind_allocate_budget()` function provides students with a simple way to organize their monthly finances. By entering their income and expenses, users can calculate their remaining income, allocate money towards savings, and divide their remaining spending money into additional categories.
 
 Users can also adjust their savings rate or use the included `student_spending` dataset to generate budgets from existing student financial information.
