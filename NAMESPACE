@@ -3,3 +3,4 @@
 export(analyze_firm_funding)
 export(ind_allocate_budget)
 export(ind_compare_budget)
+export(org_sustainability_simulation)
